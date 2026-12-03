@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLASSLA Lab, JSI</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #1d4ed8;
+      --border: #e4e4e7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121215;
+        --surface: #1a1a1f;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #60a5fa;
+        --border: #27272a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 3.5rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: block;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card:hover h2 {
+      text-decoration: underline;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CLASSLA Lab, JSI</h1>
+      <p class="subtitle">Jožef Stefan Institute · Resources, Corpora &amp; Tools</p>
+    </header>
+
+    <div class="list">
+      <a class="card" href="https://clarinsi.github.io/parlaspeech/">
+        <h2>ParlaSpeech</h2>
+        <p>A collection of spoken parliamentary corpora for Croatian, Czech, Polish, Serbian, and Slovenian. Built from ParlaMint 4.0 transcripts aligned with official parliamentary YouTube recordings, each instance pairs a transcript sentence with audio and rich metadata.</p>
+      </a>
+
+      <a class="card" href="https://clarinsi.github.io/clarinsi4ai">
+        <h2>CLARIN.SI Resources for AI</h2>
+        <p>An overview of over 1,000 repository resources curated for AI development, including 784 openly licensed datasets cleared for commercial training. Covers web text across 16 languages, ~12,200 hours of speech, and Slovenian instruction and evaluation data organized by AI lifecycle stage.</p>
+      </a>
+
+      <a class="card" href="https://clarinsi.github.io/classla-web/">
+        <h2>CLASSLA-web</h2>
+        <p>Comparable, large-scale web corpora for all seven South Slavic languages (Slovenian, Croatian, Bosnian, Montenegrin, Serbian, Macedonian, and Bulgarian), reaching 17B words in version 2.0. Curated from national top-level domain crawls, linguistically annotated with CLASSLA-Stanza, and enriched with genre and topic metadata.</p>
+      </a>
+
+      <a class="card" href="https://porupski.github.io/slavic-speech-pipeline/">
+        <h2>slavic-speech-pipeline</h2>
+        <p>An end-to-end toolkit for adapting and training speech models on Croatian, Serbian, Czech, Polish, and Slovenian audio. Covers the complete workflow from corpus preparation and data analysis to manual annotation, model training, and inference.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
