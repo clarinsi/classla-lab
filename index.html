@@ -62,6 +62,17 @@
       font-size: 0.95rem;
     }
 
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
     .list {
       display: flex;
       flex-direction: column;
@@ -79,19 +90,19 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .card:hover {
+    a.card:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
     }
 
-    .card h2 {
+    .card h3 {
       margin: 0 0 0.4rem;
       font-size: 1.15rem;
       font-weight: 600;
       color: var(--accent);
     }
 
-    .card:hover h2 {
+    a.card:hover h3 {
       text-decoration: underline;
     }
 
@@ -99,6 +110,59 @@
       margin: 0;
       font-size: 0.95rem;
       color: var(--muted);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .member {
+      padding: 0.85rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .member-name {
+      font-weight: 600;
+    }
+
+    .member-meta {
+      color: var(--muted);
+    }
+
+    .member a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .member a:hover {
+      text-decoration: underline;
+    }
+
+    .placeholder-box {
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .placeholder-box p {
+      margin: 0 0 0.5rem;
+    }
+
+    .placeholder-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .placeholder-box strong {
+      color: var(--text);
+      font-weight: 600;
     }
   </style>
 </head>
@@ -109,27 +173,82 @@
       <p class="subtitle">Jožef Stefan Institute · Resources, Corpora &amp; Tools</p>
     </header>
 
-    <div class="list">
-      <a class="card" href="https://clarinsi.github.io/parlaspeech/">
-        <h2>ParlaSpeech</h2>
-        <p>A collection of spoken parliamentary corpora for Croatian, Czech, Polish, Serbian, and Slovenian. Built from ParlaMint 4.0 transcripts aligned with official parliamentary YouTube recordings, each instance pairs a transcript sentence with audio and rich metadata.</p>
-      </a>
+    <!-- Links -->
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading" class="section-title">Portals &amp; Toolkits</h2>
+      <div class="list">
+        <a class="card" href="https://clarinsi.github.io/parlaspeech/">
+          <h3>ParlaSpeech</h3>
+          <p>A collection of spoken parliamentary corpora for Croatian, Czech, Polish, Serbian, and Slovenian. Built from ParlaMint 4.0 transcripts aligned with official parliamentary YouTube recordings, each instance pairs a transcript sentence with audio and rich metadata.</p>
+        </a>
 
-      <a class="card" href="https://clarinsi.github.io/clarinsi4ai">
-        <h2>CLARIN.SI Resources for AI</h2>
-        <p>An overview of over 1,000 repository resources curated for AI development, including 784 openly licensed datasets cleared for commercial training. Covers web text across 16 languages, ~12,200 hours of speech, and Slovenian instruction and evaluation data organized by AI lifecycle stage.</p>
-      </a>
+        <a class="card" href="https://clarinsi.github.io/clarinsi4ai">
+          <h3>CLARIN.SI Resources for AI</h3>
+          <p>An overview of over 1,000 repository resources curated for AI development, including 784 openly licensed datasets cleared for commercial training. Covers web text across 16 languages, ~12,200 hours of speech, and Slovenian instruction and evaluation data organized by AI lifecycle stage.</p>
+        </a>
 
-      <a class="card" href="https://clarinsi.github.io/classla-web/">
-        <h2>CLASSLA-web</h2>
-        <p>Comparable, large-scale web corpora for all seven South Slavic languages (Slovenian, Croatian, Bosnian, Montenegrin, Serbian, Macedonian, and Bulgarian), reaching 17B words in version 2.0. Curated from national top-level domain crawls, linguistically annotated with CLASSLA-Stanza, and enriched with genre and topic metadata.</p>
-      </a>
+        <a class="card" href="https://clarinsi.github.io/classla-web/">
+          <h3>CLASSLA-web</h3>
+          <p>Comparable, large-scale web corpora for all seven South Slavic languages (Slovenian, Croatian, Bosnian, Montenegrin, Serbian, Macedonian, and Bulgarian), reaching 17B words in version 2.0. Curated from national top-level domain crawls, linguistically annotated with CLASSLA-Stanza, and enriched with genre and topic metadata.</p>
+        </a>
 
-      <a class="card" href="https://porupski.github.io/slavic-speech-pipeline/">
-        <h2>slavic-speech-pipeline</h2>
-        <p>An end-to-end toolkit for adapting and training speech models on Croatian, Serbian, Czech, Polish, and Slovenian audio. Covers the complete workflow from corpus preparation and data analysis to manual annotation, model training, and inference.</p>
-      </a>
-    </div>
+        <a class="card" href="https://porupski.github.io/slavic-speech-pipeline/">
+          <h3>slavic-speech-pipeline</h3>
+          <p>An end-to-end toolkit for adapting and training speech models on Croatian, Serbian, Czech, Polish, and Slovenian audio. Covers the complete workflow from corpus preparation and data analysis to manual annotation, model training, and inference.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Team Members -->
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading" class="section-title">Team Members</h2>
+      <div class="team-grid">
+        <div class="member">
+          <span class="member-name">Nikola Ljubešić</span><span class="member-meta">, Team Lead · </span><a href="mailto:">email</a>
+        </div>
+        <div class="member">
+          <span class="member-name">Peter Rupnik</span><span class="member-meta"> · </span><a href="mailto:">email</a>
+        </div>
+        <div class="member">
+          <span class="member-name">Ivan Porupski</span><span class="member-meta"> · </span><a href="mailto:">email</a>
+        </div>
+        <div class="member">
+          <span class="member-name">Isabell Furkert</span>
+        </div>
+        <div class="member">
+          <span class="member-name">Vuk Dinić</span>
+        </div>
+        <div class="member">
+          <span class="member-name">Taja Kuzman Pungeršek</span><span class="member-meta"> · </span><a href="mailto:">email</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datasets -->
+    <section aria-labelledby="datasets-heading">
+      <h2 id="datasets-heading" class="section-title">Datasets</h2>
+      <div class="placeholder-box">
+        <p><strong>Featured corpora:</strong> ParlaSpeech, ROG, Mići princ, and related South Slavic language resources.</p>
+        <p>Detailed dataset catalog coming soon.</p>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section aria-labelledby="models-heading">
+      <h2 id="models-heading" class="section-title">Models</h2>
+      <div class="placeholder-box">
+        <p><strong>Hugging Face releases:</strong> Audio and text models covering filled-pause detection, automatic speech recognition (ASR), sentiment analysis, and linguistic annotation.</p>
+        <p>Full model index coming soon.</p>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section aria-labelledby="publications-heading">
+      <h2 id="publications-heading" class="section-title">Publications</h2>
+      <div class="placeholder-box">
+        <p>Selected papers and technical reports coming soon.</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
